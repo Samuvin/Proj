@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 
 interface DashboardNavProps {
   userName: string;
@@ -27,7 +27,23 @@ export function DashboardNav({ userName, role }: DashboardNavProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const hamburgerRef = useRef<HTMLButtonElement>(null);
   const links = role === "farmer" ? farmerLinks : retailerLinks;
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") setMobileOpen(false);
+    }
+    document.addEventListener("keydown", onKeyDown);
+    const firstFocusable = menuRef.current?.querySelector<HTMLElement>("a, button");
+    firstFocusable?.focus();
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      hamburgerRef.current?.focus();
+    };
+  }, [mobileOpen]);
 
   async function handleLogout() {
     await fetch("/api/auth/logout", { method: "POST" });
@@ -64,11 +80,12 @@ export function DashboardNav({ userName, role }: DashboardNavProps) {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                className={`relative rounded-lg pl-4 pr-3 py-2 text-sm font-medium transition-colors ${
                   isActive
-                    ? "bg-emerald-50 text-emerald-700"
-                    : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
+                    ? "border-l-2 border-emerald-600 bg-emerald-50 text-emerald-700 pl-[calc(1rem-2px)]"
+                    : "border-l-2 border-transparent text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
                 }`}
+                aria-current={isActive ? "page" : undefined}
               >
                 {link.label}
               </Link>
@@ -95,9 +112,10 @@ export function DashboardNav({ userName, role }: DashboardNavProps) {
             {userName}
           </span>
           <button
+            ref={hamburgerRef}
             type="button"
             onClick={() => setMobileOpen((o) => !o)}
-            className="rounded p-2 text-zinc-600 hover:bg-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            className="rounded p-2 text-zinc-600 hover:bg-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
             aria-expanded={mobileOpen}
             aria-label="Toggle menu"
           >
@@ -114,39 +132,43 @@ export function DashboardNav({ userName, role }: DashboardNavProps) {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="animate-fade-in border-t border-zinc-200/80 bg-zinc-50/50 px-4 py-3 md:hidden">
+        <div
+          ref={menuRef}
+          className="animate-fade-in border-t border-zinc-200/80 bg-zinc-50/50 px-4 py-3 md:hidden"
+        >
           <nav className="flex flex-col gap-0.5" aria-label="Main">
-            {links.map((link) => {
-              const isActive =
-                pathname === link.href ||
-                (link.href !== "/farmer" &&
-                  link.href !== "/retailer" &&
-                  pathname.startsWith(link.href));
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className={`rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
-                    isActive
-                      ? "bg-emerald-100 text-emerald-800"
-                      : "text-zinc-600 hover:bg-zinc-100"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                handleLogout();
-              }}
-              className="rounded-xl px-3 py-2.5 text-left text-sm font-medium text-zinc-600 hover:bg-zinc-100"
-            >
-              Logout
-            </button>
+          {links.map((link) => {
+            const isActive =
+              pathname === link.href ||
+              (link.href !== "/farmer" &&
+                link.href !== "/retailer" &&
+                pathname.startsWith(link.href));
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className={`relative rounded-xl border-l-2 py-2.5 pl-4 pr-3 text-sm font-medium transition-colors ${
+                  isActive
+                    ? "border-emerald-600 bg-emerald-100 text-emerald-800 pl-[calc(1rem-2px)]"
+                    : "border-transparent text-zinc-600 hover:bg-zinc-100"
+                }`}
+                aria-current={isActive ? "page" : undefined}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              handleLogout();
+            }}
+            className="rounded-xl border-l-2 border-transparent px-3 py-2.5 text-left text-sm font-medium text-zinc-600 hover:bg-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-inset"
+          >
+            Logout
+          </button>
           </nav>
         </div>
       )}

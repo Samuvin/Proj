@@ -116,7 +116,7 @@ export default function FarmerUploadPage() {
           }}
           className={`mb-4 flex min-h-[180px] cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-8 transition-all duration-200 ${
             dragOver
-              ? "border-emerald-500 bg-gradient-to-br from-emerald-50 to-teal-50/80 shadow-inner"
+              ? "border-emerald-600 bg-gradient-to-br from-emerald-100 to-teal-100/90 shadow-lg shadow-emerald-500/10 ring-2 ring-emerald-400/30"
               : "border-zinc-200 bg-zinc-50/50 hover:border-emerald-300 hover:bg-emerald-50/30"
           }`}
         >
@@ -128,25 +128,31 @@ export default function FarmerUploadPage() {
             className="sr-only"
             aria-label="Choose image file"
           />
-          {preview ? (
+          {preview && !dragOver ? (
             <img
               src={preview}
               alt="Preview"
               className="max-h-28 rounded-xl border border-zinc-200 object-contain shadow-sm"
             />
           ) : (
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-zinc-200/60 text-zinc-500">
-              <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
+            <div className={`flex h-14 w-14 items-center justify-center rounded-2xl transition-colors ${dragOver ? "bg-emerald-200/80 text-emerald-700" : "bg-zinc-200/60 text-zinc-500"}`}>
+              {dragOver ? (
+                <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                </svg>
+              ) : (
+                <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              )}
             </div>
           )}
-          <p className="mt-4 text-sm font-medium text-zinc-600">
-            {file ? file.name : "Drop image or click to browse"}
+          <p className={`mt-4 text-sm font-medium ${dragOver ? "text-emerald-700 font-semibold" : "text-zinc-600"}`}>
+            {dragOver ? "Drop here" : file ? file.name : "Drop image or click to browse"}
           </p>
         </div>
         {error && <p className="mb-3 text-sm font-medium text-red-600">{error}</p>}
-        <Button type="submit" disabled={loading || !file} className="min-w-[140px]">
+        <Button type="submit" disabled={!file} loading={loading} className="min-w-[140px]">
           {loading ? "Checking…" : "Check disease"}
         </Button>
       </form>
@@ -173,7 +179,11 @@ export default function FarmerUploadPage() {
               <h2 className="font-semibold text-zinc-900">
                 {result.category === "healthy" ? "Healthy" : result.label ?? "Disease detected"}
               </h2>
-              <p className="mt-1 text-sm text-zinc-700">{result.suggestedMedicine}</p>
+              <p className="mt-2 text-base font-semibold text-zinc-800">
+                {result.category === "healthy"
+                  ? "No medicine needed"
+                  : result.suggestedMedicine ?? "—"}
+              </p>
             </div>
           </div>
           {(storagePath || preview) && (

@@ -245,7 +245,9 @@ export default function RetailerMachineryPage() {
 
       {list.length === 0 ? (
         <EmptyState
-          message="No machinery listed yet."
+          variant="machinery"
+          title="No machinery listed yet"
+          message="Add your first listing to get started."
           action={
             <Button onClick={() => setShowForm(true)}>Add your first listing</Button>
           }

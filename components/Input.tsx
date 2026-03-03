@@ -22,22 +22,39 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   id: string;
   error?: boolean;
   className?: string;
+  helperText?: string;
+  errorMessage?: string;
 }
 
 export function Input({
   id,
   error = false,
   className = "",
+  helperText,
+  errorMessage,
   ...props
 }: InputProps) {
+  const hasError = error || Boolean(errorMessage);
   return (
-    <input
-      id={id}
-      className={`w-full rounded-xl border-2 px-4 py-2.5 text-zinc-900 shadow-sm transition-all placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 ${
-        error ? "border-red-400 focus:ring-red-500" : "border-zinc-200 focus:border-emerald-400"
-      } ${className}`}
-      {...props}
-    />
+    <div className="w-full">
+      <input
+        id={id}
+        aria-invalid={hasError}
+        aria-describedby={helperText || errorMessage ? `${id}-hint` : undefined}
+        className={`w-full rounded-xl border-2 px-4 py-2.5 text-zinc-900 shadow-sm transition-all placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 ${
+          hasError ? "border-red-400 focus:ring-red-500" : "border-zinc-200 focus:border-emerald-400"
+        } ${className}`}
+        {...props}
+      />
+      {errorMessage && (
+        <p id={`${id}-hint`} className="mt-1.5 text-sm text-red-600" role="alert">
+          {errorMessage}
+        </p>
+      )}
+      {helperText && !errorMessage && (
+        <p id={`${id}-hint`} className="mt-1.5 text-sm text-zinc-500">{helperText}</p>
+      )}
+    </div>
   );
 }
 
@@ -45,21 +62,38 @@ interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement
   id: string;
   error?: boolean;
   className?: string;
+  helperText?: string;
+  errorMessage?: string;
 }
 
 export function Textarea({
   id,
   error = false,
   className = "",
+  helperText,
+  errorMessage,
   ...props
 }: TextareaProps) {
+  const hasError = error || Boolean(errorMessage);
   return (
-    <textarea
-      id={id}
-      className={`w-full rounded-xl border-2 px-4 py-2.5 text-zinc-900 shadow-sm transition-all placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 ${
-        error ? "border-red-400 focus:ring-red-500" : "border-zinc-200 focus:border-emerald-400"
-      } ${className}`}
-      {...props}
-    />
+    <div className="w-full">
+      <textarea
+        id={id}
+        aria-invalid={hasError}
+        aria-describedby={helperText || errorMessage ? `${id}-hint` : undefined}
+        className={`w-full rounded-xl border-2 px-4 py-2.5 text-zinc-900 shadow-sm transition-all placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 ${
+          hasError ? "border-red-400 focus:ring-red-500" : "border-zinc-200 focus:border-emerald-400"
+        } ${className}`}
+        {...props}
+      />
+      {errorMessage && (
+        <p id={`${id}-hint`} className="mt-1.5 text-sm text-red-600" role="alert">
+          {errorMessage}
+        </p>
+      )}
+      {helperText && !errorMessage && (
+        <p id={`${id}-hint`} className="mt-1.5 text-sm text-zinc-500">{helperText}</p>
+      )}
+    </div>
   );
 }

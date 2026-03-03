@@ -51,7 +51,7 @@ export default function FarmerHistoryPage() {
       <h1 className="mb-2 text-2xl font-bold text-zinc-900">Upload history</h1>
       <p className="mb-6 text-zinc-600">Past musk melon diagnoses</p>
       {uploads.length === 0 ? (
-        <EmptyState message="No uploads yet. Upload a photo to get started." />
+        <EmptyState variant="uploads" title="No uploads yet" message="Upload a photo to get started." />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {uploads.map((upload) => (

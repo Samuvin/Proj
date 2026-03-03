@@ -98,7 +98,7 @@ export default function FarmerMachineryPage() {
   return (
     <div className="animate-fade-in">
       <h1 className="mb-2 text-2xl font-bold text-zinc-900">Browse machinery</h1>
-      <p className="mb-4 text-zinc-600">Order equipment from retailers</p>
+      <p className="mb-6 text-zinc-600">Order equipment from retailers</p>
       <Card className="mb-6 p-4">
         <div className="flex flex-wrap items-end gap-3">
           <div className="min-w-[140px] flex-1">
@@ -156,8 +156,12 @@ export default function FarmerMachineryPage() {
         />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((item) => (
-            <Card key={item._id} hover>
+          {list.map((item, i) => (
+            <Card
+              key={item._id}
+              hover
+              className={`animate-fade-in stagger-fade-in-${i % 6}`}
+            >
               <Link href={`/farmer/machinery/${item._id}`} className="block">
                 <div className="flex min-h-[80px] items-center justify-center rounded bg-zinc-100 mb-3">
                   {item.imageUrls?.[0] ? (
@@ -184,6 +188,7 @@ export default function FarmerMachineryPage() {
                   className="flex-1"
                   onClick={() => handleBuy(item._id)}
                   disabled={buyingId !== null}
+                  loading={buyingId === item._id}
                 >
                   {buyingId === item._id ? "Placing…" : "Buy"}
                 </Button>

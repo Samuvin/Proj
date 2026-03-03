@@ -53,7 +53,7 @@ export default function FarmerOrdersPage() {
       <h1 className="mb-2 text-2xl font-bold text-zinc-900">My orders</h1>
       <p className="mb-6 text-zinc-600">Your order history</p>
       {orders.length === 0 ? (
-        <EmptyState message="You have no orders yet. Browse machinery to place an order." />
+        <EmptyState variant="orders" title="No orders yet" message="Browse machinery to place an order." />
       ) : (
         <div className="space-y-3">
           {orders.map((order) => (

@@ -89,7 +89,7 @@ export default function RetailerOrdersPage() {
         )}
       </div>
       {orders.length === 0 ? (
-        <EmptyState message="No orders yet." />
+        <EmptyState variant="orders" title="No orders yet" message="Orders from farmers will appear here." />
       ) : (
         <div className="space-y-3">
           {orders.map((order) => (

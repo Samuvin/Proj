@@ -164,7 +164,8 @@ export default function MachineryDetailPage() {
           <div className="mt-6 flex flex-wrap gap-3">
             <Button
               onClick={handleBuy}
-              disabled={!isActive || buying}
+              disabled={!isActive}
+              loading={buying}
             >
               {buying ? "Placing order…" : isActive ? "Buy now" : "Unavailable"}
             </Button>

@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Farmer–Retailer Platform
 
-## Getting Started
+Next.js app with two roles: **Farmer** (musk melon photo upload + disease check, buy machinery) and **Retailer** (post machinery, receive order notifications).
 
-First, run the development server:
+## Setup
+
+1. Copy `.env.example` to `.env.local` and set:
+   - `MONGODB_URI` – MongoDB connection string (e.g. `mongodb://localhost:27017/farmer-retailer`)
+   - `SESSION_SECRET` – At least 32 characters for signing session cookies
+
+2. Install and run:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Open [http://localhost:3000](http://localhost:3000). Register as Farmer or Retailer.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Farmer:** Upload a musk melon image; result is derived from the **file name** (substrings `a`, `b`, `c`, `d` map to diseases A–D; otherwise “healthy”). Suggested medicine is shown. Farmers can browse and buy machinery; retailers are notified of new orders with an in-app “new” badge and can mark orders as read.
+- **Retailer:** Add/edit/remove machinery listings. View incoming orders and mark them as read.
 
-## Learn More
+## Tech
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Next.js (App Router), MongoDB, session auth (JWT in httpOnly cookie), Tailwind CSS.

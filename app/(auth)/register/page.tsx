@@ -42,9 +42,14 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-100 px-4">
-      <Card className="w-full max-w-sm p-6">
-        <h1 className="mb-4 text-xl font-semibold text-zinc-900">Create account</h1>
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-zinc-50 via-white to-emerald-50/30 px-4 py-8">
+      <Card className="w-full max-w-md p-8 shadow-[var(--shadow-lg)] animate-fade-in">
+        <div className="mb-6 flex justify-center">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600">
+            <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" /></svg>
+          </div>
+        </div>
+        <h1 className="mb-6 text-center text-2xl font-bold text-zinc-900">Create account</h1>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div>
             <Label htmlFor="reg-name">Name</Label>
@@ -109,9 +114,9 @@ export default function RegisterPage() {
             {loading ? "Creating account…" : "Register"}
           </Button>
         </form>
-        <p className="mt-4 text-center text-sm text-zinc-600">
+        <p className="mt-6 text-center text-sm text-zinc-600">
           Already have an account?{" "}
-          <Link href="/login" className="font-medium text-emerald-600 hover:underline">
+          <Link href="/login" className="font-semibold text-emerald-600 transition-colors hover:text-emerald-700">
             Sign in
           </Link>
         </p>

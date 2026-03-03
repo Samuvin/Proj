@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { ObjectId } from "mongodb";
 import { getSession } from "@/lib/auth";
 import { getDb } from "@/lib/db";
-import { validateMongoId } from "@/lib/validators";
+import { validateMongoId, validateOrderStatus } from "@/lib/validators";
 
 interface OrderDoc {
   _id: ObjectId;
@@ -37,9 +37,12 @@ export async function PATCH(
   const id = validateMongoId((await params).id);
   try {
     const body = await request.json();
-    const updates: { readByRetailerAt?: Date } = {};
+    const updates: { readByRetailerAt?: Date; status?: string } = {};
     if (body?.read === true) {
       updates.readByRetailerAt = new Date();
+    }
+    if (body?.status !== undefined) {
+      updates.status = validateOrderStatus(body.status);
     }
 
     if (Object.keys(updates).length === 0) {

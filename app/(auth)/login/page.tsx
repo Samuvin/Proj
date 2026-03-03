@@ -42,9 +42,14 @@ function LoginForm() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-100 px-4">
-      <Card className="w-full max-w-sm p-6">
-        <h1 className="mb-4 text-xl font-semibold text-zinc-900">Sign in</h1>
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-zinc-50 via-white to-emerald-50/30 px-4">
+      <Card className="w-full max-w-md p-8 shadow-[var(--shadow-lg)] animate-fade-in">
+        <div className="mb-6 flex justify-center">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600">
+            <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" /></svg>
+          </div>
+        </div>
+        <h1 className="mb-6 text-center text-2xl font-bold text-zinc-900">Sign in</h1>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div>
             <Label htmlFor="login-email">Email</Label>
@@ -71,9 +76,9 @@ function LoginForm() {
             {loading ? "Signing in…" : "Sign in"}
           </Button>
         </form>
-        <p className="mt-4 text-center text-sm text-zinc-600">
+        <p className="mt-6 text-center text-sm text-zinc-600">
           No account?{" "}
-          <Link href="/register" className="font-medium text-emerald-600 hover:underline">
+          <Link href="/register" className="font-semibold text-emerald-600 transition-colors hover:text-emerald-700">
             Register
           </Link>
         </p>
@@ -84,12 +89,13 @@ function LoginForm() {
 
 function LoginFallback() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-100 px-4">
-      <div className="w-full max-w-sm rounded-lg border border-zinc-200 bg-white p-6 shadow-sm">
-        <Skeleton className="mb-4 h-7 w-24" />
-        <Skeleton className="mb-4 h-10 w-full" />
-        <Skeleton className="mb-4 h-10 w-full" />
-        <Skeleton className="h-10 w-full" />
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-zinc-50 via-white to-emerald-50/30 px-4">
+      <div className="w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-8 shadow-lg">
+        <Skeleton className="mx-auto mb-6 h-12 w-12 rounded-xl" />
+        <Skeleton className="mx-auto mb-6 h-7 w-32" />
+        <Skeleton className="mb-4 h-12 w-full rounded-xl" />
+        <Skeleton className="mb-4 h-12 w-full rounded-xl" />
+        <Skeleton className="h-12 w-full rounded-xl" />
       </div>
     </div>
   );

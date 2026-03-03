@@ -10,7 +10,7 @@ export function Label({ children, htmlFor, className = "", ...props }: LabelProp
   return (
     <label
       htmlFor={htmlFor}
-      className={`mb-1 block text-sm font-medium text-zinc-700 ${className}`}
+      className={`mb-2 block text-sm font-semibold text-zinc-700 ${className}`}
       {...props}
     >
       {children}
@@ -33,8 +33,8 @@ export function Input({
   return (
     <input
       id={id}
-      className={`w-full rounded-lg border px-3 py-2 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-0 ${
-        error ? "border-red-500" : "border-zinc-300"
+      className={`w-full rounded-xl border-2 px-4 py-2.5 text-zinc-900 shadow-sm transition-all placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 ${
+        error ? "border-red-400 focus:ring-red-500" : "border-zinc-200 focus:border-emerald-400"
       } ${className}`}
       {...props}
     />
@@ -56,8 +56,8 @@ export function Textarea({
   return (
     <textarea
       id={id}
-      className={`w-full rounded-lg border px-3 py-2 text-zinc-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-0 ${
-        error ? "border-red-500" : "border-zinc-300"
+      className={`w-full rounded-xl border-2 px-4 py-2.5 text-zinc-900 shadow-sm transition-all placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 ${
+        error ? "border-red-400 focus:ring-red-500" : "border-zinc-200 focus:border-emerald-400"
       } ${className}`}
       {...props}
     />

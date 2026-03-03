@@ -6,6 +6,8 @@ import {
   validateMachineryTitle,
   validateMachineryDescription,
   validatePrice,
+  sanitizeSearchQuery,
+  parsePriceParam,
 } from "@/lib/validators";
 
 interface MachineryDoc {
@@ -32,14 +34,37 @@ function toJson(doc: MachineryDoc) {
   };
 }
 
+function escapeRegex(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 export async function GET(request: Request) {
   try {
     const session = await getSession();
     const { searchParams } = new URL(request.url);
     const mine = searchParams.get("mine") === "1";
     const db = await getDb();
-    const filter =
-      mine && session?.role === "retailer" ? { retailerId: session.userId } : { status: "active" };
+    const filter: Record<string, unknown> =
+      mine && session?.role === "retailer"
+        ? { retailerId: session.userId }
+        : { status: "active" };
+
+    if (!mine) {
+      const q = sanitizeSearchQuery(searchParams.get("q"));
+      if (q) {
+        filter.title = { $regex: escapeRegex(q), $options: "i" };
+      }
+      const minPrice = parsePriceParam(searchParams.get("minPrice"));
+      const maxPrice = parsePriceParam(searchParams.get("maxPrice"));
+      if (minPrice !== null && maxPrice !== null) {
+        filter.price = { $gte: minPrice, $lte: maxPrice };
+      } else if (minPrice !== null) {
+        filter.price = { $gte: minPrice };
+      } else if (maxPrice !== null) {
+        filter.price = { $lte: maxPrice };
+      }
+    }
+
     const list = await db
       .collection<MachineryDoc>("machinery")
       .find(filter)

@@ -95,12 +95,12 @@ export default function FarmerUploadPage() {
   }
 
   return (
-    <div>
-      <h1 className="mb-4 text-xl font-semibold text-zinc-900">Upload musk melon photo</h1>
-      <p className="mb-4 text-sm text-zinc-600">
+    <div className="animate-fade-in">
+      <h1 className="mb-2 text-2xl font-bold text-zinc-900">Upload musk melon photo</h1>
+      <p className="mb-6 text-sm text-zinc-600">
         Drag an image here or choose a file. Result is based on the file name (e.g. names containing &quot;a&quot;, &quot;b&quot;, &quot;c&quot;, or &quot;d&quot; indicate different diseases).
       </p>
-      <form onSubmit={handleSubmit} className="mb-6">
+      <form onSubmit={handleSubmit} className="mb-8">
         <div
           role="button"
           tabIndex={0}
@@ -114,10 +114,10 @@ export default function FarmerUploadPage() {
               inputRef.current?.click();
             }
           }}
-          className={`mb-4 flex min-h-[140px] cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-4 py-6 transition-colors ${
+          className={`mb-4 flex min-h-[180px] cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-8 transition-all duration-200 ${
             dragOver
-              ? "border-emerald-500 bg-emerald-50/50"
-              : "border-zinc-300 bg-zinc-50/50 hover:border-zinc-400 hover:bg-zinc-100/50"
+              ? "border-emerald-500 bg-gradient-to-br from-emerald-50 to-teal-50/80 shadow-inner"
+              : "border-zinc-200 bg-zinc-50/50 hover:border-emerald-300 hover:bg-emerald-50/30"
           }`}
         >
           <input
@@ -132,41 +132,56 @@ export default function FarmerUploadPage() {
             <img
               src={preview}
               alt="Preview"
-              className="max-h-24 rounded object-contain"
+              className="max-h-28 rounded-xl border border-zinc-200 object-contain shadow-sm"
             />
           ) : (
-            <svg className="mx-auto h-10 w-10 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-zinc-200/60 text-zinc-500">
+              <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
           )}
-          <p className="mt-2 text-sm text-zinc-600">
+          <p className="mt-4 text-sm font-medium text-zinc-600">
             {file ? file.name : "Drop image or click to browse"}
           </p>
         </div>
-        {error && <p className="mb-2 text-sm text-red-600">{error}</p>}
-        <Button type="submit" disabled={loading || !file}>
+        {error && <p className="mb-3 text-sm font-medium text-red-600">{error}</p>}
+        <Button type="submit" disabled={loading || !file} className="min-w-[140px]">
           {loading ? "Checking…" : "Check disease"}
         </Button>
       </form>
 
       {result && (
         <Card
-          className={
+          className={`animate-fade-in ${
             result.category === "healthy"
-              ? "border-emerald-200 bg-emerald-50"
-              : "border-amber-200 bg-amber-50"
-          }
+              ? "border-emerald-200 bg-gradient-to-br from-emerald-50 to-teal-50/50"
+              : "border-amber-200 bg-gradient-to-br from-amber-50 to-orange-50/50"
+          }`}
         >
-          <h2 className="font-medium text-zinc-900">
-            {result.category === "healthy" ? "Healthy" : result.label ?? "Disease detected"}
-          </h2>
-          <p className="mt-2 text-sm text-zinc-700">{result.suggestedMedicine}</p>
+          <div className="flex items-center gap-3">
+            {result.category === "healthy" ? (
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-600">
+                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+              </span>
+            ) : (
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/20 text-amber-600">
+                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+              </span>
+            )}
+            <div>
+              <h2 className="font-semibold text-zinc-900">
+                {result.category === "healthy" ? "Healthy" : result.label ?? "Disease detected"}
+              </h2>
+              <p className="mt-1 text-sm text-zinc-700">{result.suggestedMedicine}</p>
+            </div>
+          </div>
           {(storagePath || preview) && (
-            <div className="mt-3">
+            <div className="mt-5">
               <img
                 src={storagePath ?? preview ?? ""}
                 alt="Uploaded"
-                className="max-h-48 rounded border border-zinc-200 object-contain"
+                className="max-h-52 w-full rounded-xl border border-zinc-200 object-contain bg-white/50 shadow-sm"
               />
             </div>
           )}

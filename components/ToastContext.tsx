@@ -66,21 +66,30 @@ function ToastContainer() {
         <div
           key={t.id}
           role="alert"
-          className={`flex items-center justify-between rounded-lg border px-4 py-3 shadow-lg ${
+          className={`animate-slide-in flex items-center gap-3 rounded-xl border px-4 py-3.5 shadow-[var(--shadow-lg)] ${
             t.type === "success"
-              ? "border-emerald-200 bg-emerald-50 text-emerald-900"
-              : "border-red-200 bg-red-50 text-red-900"
+              ? "border-emerald-200/80 bg-gradient-to-r from-emerald-50 to-teal-50/80 text-emerald-900"
+              : "border-red-200/80 bg-gradient-to-r from-red-50 to-rose-50/80 text-red-900"
           }`}
         >
-          <span className="text-sm font-medium">{t.message}</span>
+          {t.type === "success" ? (
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-600">
+              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+            </span>
+          ) : (
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-red-500/20 text-red-600">
+              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </span>
+          )}
+          <span className="flex-1 text-sm font-medium">{t.message}</span>
           <button
             type="button"
             onClick={() => removeToast(t.id)}
-            className="ml-2 rounded p-1 hover:bg-black/10 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+            className="rounded-lg p-1.5 text-zinc-500 transition-colors hover:bg-black/10 hover:text-zinc-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
             aria-label="Dismiss"
           >
             <span className="sr-only">Dismiss</span>
-            <span aria-hidden>×</span>
+            <span aria-hidden className="text-lg leading-none">×</span>
           </button>
         </div>
       ))}

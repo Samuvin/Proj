@@ -92,3 +92,21 @@ export function validateMongoId(id: unknown): string {
   }
   return id;
 }
+
+const MAX_SEARCH_LEN = 100;
+
+/** Returns sanitized search string for title regex; empty string if invalid. */
+export function sanitizeSearchQuery(q: unknown): string {
+  if (q == null || q === "") return "";
+  const s = typeof q === "string" ? q.trim() : String(q).trim();
+  if (s.length > MAX_SEARCH_LEN) return s.slice(0, MAX_SEARCH_LEN);
+  return s;
+}
+
+/** Returns numeric price from query param or null if invalid. */
+export function parsePriceParam(value: unknown): number | null {
+  if (value == null || value === "") return null;
+  const n = Number(value);
+  if (!Number.isFinite(n) || n < 0) return null;
+  return n;
+}

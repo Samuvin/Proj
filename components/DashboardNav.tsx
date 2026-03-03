@@ -12,6 +12,7 @@ interface DashboardNavProps {
 const farmerLinks = [
   { href: "/farmer", label: "Dashboard" },
   { href: "/farmer/upload", label: "Upload" },
+  { href: "/farmer/history", label: "Upload history" },
   { href: "/farmer/machinery", label: "Machinery" },
   { href: "/farmer/orders", label: "My orders" },
 ];
@@ -35,17 +36,24 @@ export function DashboardNav({ userName, role }: DashboardNavProps) {
   }
 
   return (
-    <header className="border-b border-zinc-200 bg-white">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
+    <header className="sticky top-0 z-40 border-b border-zinc-200/80 bg-white/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <Link
           href={role === "farmer" ? "/farmer" : "/retailer"}
-          className="font-semibold text-zinc-900"
+          className="flex items-center gap-2 font-semibold text-zinc-900 transition-opacity hover:opacity-80"
         >
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100 text-emerald-600">
+            {role === "farmer" ? (
+              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14" /></svg>
+            ) : (
+              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+            )}
+          </span>
           {role === "farmer" ? "Farmer" : "Retailer"} Dashboard
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-6 md:flex" aria-label="Main">
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
           {links.map((link) => {
             const isActive =
               pathname === link.href ||
@@ -56,10 +64,10 @@ export function DashboardNav({ userName, role }: DashboardNavProps) {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-sm font-medium ${
+                className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                   isActive
-                    ? "text-emerald-600"
-                    : "text-zinc-600 hover:text-zinc-900"
+                    ? "bg-emerald-50 text-emerald-700"
+                    : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
                 }`}
               >
                 {link.label}
@@ -68,14 +76,14 @@ export function DashboardNav({ userName, role }: DashboardNavProps) {
           })}
         </nav>
 
-        <div className="hidden items-center gap-4 md:flex">
-          <span className="text-sm text-zinc-500" aria-hidden>
+        <div className="hidden items-center gap-3 md:flex">
+          <span className="rounded-lg bg-zinc-100 px-3 py-1.5 text-sm font-medium text-zinc-600" aria-hidden>
             {userName}
           </span>
           <button
             type="button"
             onClick={handleLogout}
-            className="rounded border border-zinc-300 bg-white px-3 py-1.5 text-sm text-zinc-600 hover:bg-zinc-50 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+            className="rounded-lg border-2 border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-600 shadow-sm transition-all hover:border-zinc-300 hover:bg-zinc-50 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
           >
             Logout
           </button>
@@ -106,8 +114,8 @@ export function DashboardNav({ userName, role }: DashboardNavProps) {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="border-t border-zinc-200 bg-white px-4 py-3 md:hidden">
-          <nav className="flex flex-col gap-1" aria-label="Main">
+        <div className="animate-fade-in border-t border-zinc-200/80 bg-zinc-50/50 px-4 py-3 md:hidden">
+          <nav className="flex flex-col gap-0.5" aria-label="Main">
             {links.map((link) => {
               const isActive =
                 pathname === link.href ||
@@ -119,10 +127,10 @@ export function DashboardNav({ userName, role }: DashboardNavProps) {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`rounded px-3 py-2 text-sm font-medium ${
+                  className={`rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
                     isActive
-                      ? "bg-emerald-50 text-emerald-700"
-                      : "text-zinc-600 hover:bg-zinc-50"
+                      ? "bg-emerald-100 text-emerald-800"
+                      : "text-zinc-600 hover:bg-zinc-100"
                   }`}
                 >
                   {link.label}
@@ -135,7 +143,7 @@ export function DashboardNav({ userName, role }: DashboardNavProps) {
                 setMobileOpen(false);
                 handleLogout();
               }}
-              className="rounded px-3 py-2 text-left text-sm font-medium text-zinc-600 hover:bg-zinc-50"
+              className="rounded-xl px-3 py-2.5 text-left text-sm font-medium text-zinc-600 hover:bg-zinc-100"
             >
               Logout
             </button>
